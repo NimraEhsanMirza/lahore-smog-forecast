@@ -161,12 +161,12 @@ def load_models():
         import train_model
         train_model.main(verbose=False)
     base, fire = {}, {}
-    names = {"SVM_SVR": "SVM (SVR)", "ANN_MLP": "ANN (MLP)", "Random_Forest": "Random Forest", "Gradient_Boosting": "Gradient Boosting"}
+    names = {"SVM_SVR": "SVM (SVR)", "ANN_MLP": "ANN (MLP)", "Random_Forest": "Random Forest", "Gradient_Boosting": "Gradient Boosting", "Decision_Tree": "Decision Tree", "KNN": "KNN"}
     for f, n in names.items():
         base[n] = joblib.load(os.path.join(mdir, f + ".joblib"))
         if os.path.exists(os.path.join(mdir, f + "_fires.joblib")):
             fire[n] = joblib.load(os.path.join(mdir, f + "_fires.joblib"))
-    return (base, fire, joblib.load(os.path.join(mdir, "interval_q10.joblib")), joblib.load(os.path.join(mdir, "interval_q90.joblib")),
+    base["Persistence (baseline)"] = type("Persistence", (), {"predict": lambda self, X: np.asarray(X["aqi_today"], dtype=float)})(); return (base, fire, joblib.load(os.path.join(mdir, "interval_q10.joblib")), joblib.load(os.path.join(mdir, "interval_q90.joblib")),
             joblib.load(os.path.join(mdir, "hazard_classifier.joblib")))
 
 
