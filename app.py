@@ -25,7 +25,7 @@ PROJECT = {
     "subtitle": "Next-day PM2.5 air-quality forecasting with machine learning",
     "student": "Nimra Ehsan",
     "course": "Applied Machine Learning: term project",
-    "university": "National University of Science & Technology",
+    "university": "National University of Sciences & Technology",
     "supervisor": "Dr. Hammad Gilani",
     "year": "2026",
 }
@@ -437,7 +437,7 @@ log_forecast(city, tomorrow_d, model_name, pred, lo, hi, aqi_today, "manual" if 
 
 def header():
     badges = "".join(f"<span class='sg-badge'>{k}: {v}</span>" for k, v in status.items())
-    st.markdown(f"""<div class='sg-header'><div class='sg-title'>🌫️ {PROJECT['title']}: {city}</div>
+    st.markdown(f"""<div class='sg-header'><div class='sg-title'>🌫️ {'Lahore Smog Forecast' if city == 'Lahore' else f'Smog Forecast: {city}'}</div>
 <p>{PROJECT['subtitle']} · {PROJECT['course']} · {PROJECT['student']}, {PROJECT['university']}</p>
 <div class='sg-badges'>{badges}<span class='sg-badge'>Model: {model_name}{' + fires' if use_fires else ''}</span></div></div>""",
                 unsafe_allow_html=True)
